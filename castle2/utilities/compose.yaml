@@ -69,6 +69,4 @@ services:
     labels:
       - "autoheal=true"
       - "com.centurylinklabs.watchtower.scope=true"
-    logging:
-      driver: json-file
     restart: unless-stopped
