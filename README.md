@@ -1,6 +1,6 @@
 # Doco-CD Deployment
 
-This repository is a [Doco-CD](https://github.com/kimdre/doco-cd) deployment for the Docker hosts in my homelab. If you're reading this, and you're not the owner of this homelab, you really shouldn't try to use this repository directly. Feel free to reference the deployment strategy and specifics, but don't try to use them unless you know what you're doing.
+This repository is a [Doco-CD](https://github.com/kimdre/doco-cd) deployment for the Docker/Podman hosts in my homelab. If you're reading this, and you're not the owner of this homelab, you really shouldn't try to use this repository directly. Feel free to reference the deployment strategy and specifics, but don't try to use them unless you know what you're doing.
 
 - GitHub: [https://github.com/cvsickle/homelab-docker](https://github.com/cvsickle/homelab-docker)
 - Codeberg: [https://codeberg.org/cvsickle/homelab-docker](https://codeberg.org/cvsickle/homelab-docker)
@@ -18,20 +18,20 @@ sops --encrypt secrets.env > sops-secrets.env
 
 ## Bootstrap
 
-To deploy the apps to a Docker host, create a folder on that host with the following structure:
+To deploy the apps to a Podman host, create a folder on that host with the following structure:
 
 ```bash
- └── docker
+ ├── age.agekey # Age private key for SOPS decryption.
+ └── podman
      └── doco-cd
-         ├── data                # Data folder for repo contents.
-         ├── age.agekey          # Age private key for SOPS decryption.
-         ├── apprise.txt         # Apprise notification URLs. (optional)
-         ├── docker-compose.yaml # Compose file for doco-cd.
-         ├── github.txt          # Text file with GitHub token.
-         └── webhook.txt         # Text file with webhook secret.
+         ├── data         # Data folder for repo contents.
+         ├── apprise.txt  # Apprise notification URLs.
+         ├── compose.yaml # Compose file for doco-cd.
+         ├── github.txt   # Text file with GitHub token.
+         └── webhook.txt  # Text file with webhook secret.
 ```
 
-## Docker Compose
+## Podman Compose
 
 Use this template file to define the doco-cd deployment on the host. The `<host>` needs to match a `.doco-cd.<host>.yaml` file in the root of the repository.
 
@@ -58,7 +58,7 @@ services:
       WEBHOOK_SECRET_FILE: /run/secrets/webhook_secret
       <<: *poll-config
       SOPS_AGE_KEY_FILE: /run/secrets/sops_age_key
-      APPRISE_API_URL: http://apprise:8000/notify # Optional
+      APPRISE_API_URL: http://apprise:8000/notify
       APPRISE_NOTIFY_LEVEL: success
       APPRISE_NOTIFY_URLS_FILE: /run/secrets/apprise_urls
     secrets:
@@ -67,25 +67,22 @@ services:
       - webhook_secret
       - apprise_urls
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /run/user/1000/podman/podman.sock:/var/run/docker.sock
       - ./data:/data
     labels:
-      - "autoheal=true"                             # Optional if using willfarrell/autoheal
-      - "com.centurylinklabs.watchtower.scope=true" # Optional if using nickfedor/watchtower
+      - "autoheal=true"
+      - "com.centurylinklabs.watchtower.scope=true"
     restart: unless-stopped
     depends_on:
       apprise:
         condition: service_healthy
-    depends_on:
-      - apprise # Optional
     healthcheck:
       test: [ "CMD", "/doco-cd", "healthcheck" ]
       start_period: 15s
       interval: 30s
       timeout: 5s
       retries: 3
-  
-  # Optional if using notification
+
   apprise:
     image: caronc/apprise:latest
     container_name: apprise
@@ -99,8 +96,8 @@ services:
       - apprise_plugin:/plugin
       - apprise_attach:/attach
     labels:
-      - "autoheal=true"                             # Optional if using willfarrell/autoheal
-      - "com.centurylinklabs.watchtower.scope=true" # Optional if using nickfedor/watchtower
+      - "autoheal=true"
+      - "com.centurylinklabs.watchtower.scope=true"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/status"]
@@ -111,15 +108,14 @@ services:
 
 secrets:
   sops_age_key:
-    file: age.agekey
+    file: ../../age.agekey
   github_token:
     file: github.txt
   webhook_secret:
     file: webhook.txt
   apprise_urls:
-    file: apprise.txt # Optional
+    file: apprise.txt
 
-# Optional if using notification
 volumes:
   apprise_config:
   apprise_plugin:
