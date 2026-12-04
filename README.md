@@ -47,6 +47,8 @@ services:
   app:
     container_name: doco-cd
     image: ghcr.io/kimdre/doco-cd:latest
+    security_opt:
+      - label=disable
     ports:
       - "8888:80"   # Webhook endpoint
       - "9128:9120" # Prometheus metrics
