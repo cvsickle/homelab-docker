@@ -8,8 +8,8 @@ services:
       - "443:443/udp"
       - "2019:2019"
     volumes:
-      - ${DIR_CONFIG}/caddy/conf:/etc/caddy
-      - ${DIR_CONFIG}/caddy/site:/srv
+      - ${DIR_CONFIG}/caddy/conf:/etc/caddy:z
+      - ${DIR_CONFIG}/caddy/site:/srv:z
       - caddy_data:/data
       - caddy_config:/config
     dns:
