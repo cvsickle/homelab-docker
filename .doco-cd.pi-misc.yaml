@@ -1,6 +1,6 @@
 # This file controls Docker configs for the Misc Pi host.
 name: pi-misc
-working_dir: pi-misc/
+working_dir: pi-misc/rootless/
 auto_discovery:
   enabled: true
   depth: 1
