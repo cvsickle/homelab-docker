@@ -18,6 +18,7 @@ services:
     networks:
       dns-network:
         ipv4_address: ${IP_PIHOLE1}
+        mac_address: ${MAC_PIHOLE1}
         aliases:
           - ${NAME_PIHOLE1}
     env_file:
@@ -44,6 +45,7 @@ services:
     networks:
       dns-network:
         ipv4_address: ${IP_PIHOLE_SYNC}
+        mac_address: ${MAC_PIHOLE_SYNC}
         aliases:
           - ${NAME_PIHOLE_SYNC}
     env_file:
