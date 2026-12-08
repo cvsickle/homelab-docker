@@ -32,7 +32,7 @@ services:
     ports:
       - 8001:8000/tcp
     volumes:
-      - /home/corey/podman/ddns-updater:/updater/data
+      - /home/corey/podman/ddns-updater:/updater/data:z
     labels:
       - "autoheal=true"
       - "com.centurylinklabs.watchtower.scope=true"
