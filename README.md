@@ -69,7 +69,8 @@ services:
       - webhook_secret
       - apprise_urls
     volumes:
-      - /run/user/1000/podman/podman.sock:/var/run/docker.sock
+      - /run/user/1000/podman/podman.sock:/var/run/docker.sock # Rootless
+      #- /run/podman/podman.sock:/var/run/docker.sock # Rootful
       - ./data:/data
     labels:
       - "autoheal=true"
