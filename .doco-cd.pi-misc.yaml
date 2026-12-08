@@ -1,6 +1,7 @@
 # This file controls Docker configs for the Misc Pi host.
+# This host requires rooful Podman.
 name: pi-misc
-working_dir: pi-misc/rootless/
+working_dir: pi-misc/
 auto_discovery:
   enabled: true
   depth: 1

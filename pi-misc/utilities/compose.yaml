@@ -50,7 +50,7 @@ services:
       - "autoheal=true"
       - "com.centurylinklabs.watchtower.scope=true"
     ports:
-      - 2374:2375
+      - 2375:2375
     volumes:
       - /run/podman/podman.sock:/var/run/docker.sock:ro # Mounted as read-only
     restart: unless-stopped
@@ -63,7 +63,7 @@ services:
     env_file:
       - sops-hawser.env
     ports:
-      - 2377:2376
+      - 2376:2376
     volumes:
       - /run/podman/podman.sock:/var/run/docker.sock
     labels:
