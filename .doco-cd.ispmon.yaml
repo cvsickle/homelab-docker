@@ -4,3 +4,4 @@ working_dir: ispmon/
 auto_discovery:
   enabled: true
   depth: 1
+  delete: true
