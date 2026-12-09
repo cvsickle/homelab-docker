@@ -3,6 +3,7 @@ services:
     image: traccar/traccar:latest
     container_name: traccar
     hostname: traccar
+    user: 1000:1000
     ports:
       - 8002:8082 # Traccar UI
       - 5013:5013 # MT532 TCP
