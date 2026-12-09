@@ -12,8 +12,8 @@ services:
       - 5055:5055 # Client App TCP
       - 5055:5055/udp # Client App UDP
     volumes:
-      - /home/corey/podman/traccar/logs:/opt/traccar/logs:rw
-      - /home/corey/podman/traccar/config/traccar.xml:/opt/traccar/conf/traccar.xml:ro
+      - /home/corey/podman/traccar/logs:/opt/traccar/logs:rw,z
+      - /home/corey/podman/traccar/config/traccar.xml:/opt/traccar/conf/traccar.xml:ro,z
     labels:
       - "autoheal=true"
       - "com.centurylinklabs.watchtower.scope=true"
