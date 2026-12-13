@@ -1,0 +1,36 @@
+{
+  "name": "Agent",
+  "runArgs": [
+    "--name=${localWorkspaceFolderBasename}-tools-agent"
+  ],
+  "build": {
+    "dockerfile": "../Containerfile",
+    "context": ".."
+  },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "timonwong.shellcheck",
+        "github.vscode-github-actions",
+        "redhat.vscode-yaml",
+        "DavidAnson.vscode-markdownlint",
+        "Vivswan.litellm-vscode-chat",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        "shellcheck.enable": true,
+        "editor.formatOnSave": true,
+        "chat.useAgentsMdFile": true,
+        "chat.tools.global.autoApprove": false,
+        "chat.tools.terminal.autoApprove": {
+          "git status": true,
+          "git diff": true,
+          "git log": true,
+          "/^git\\s+(push|commit|add|stash|reset|checkout|switch|rebase|merge|cherry-pick|tag|clean|restore)\\b/": false,
+          "sops": false
+        }
+      }
+    }
+  }
+}
