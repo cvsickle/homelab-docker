@@ -5,6 +5,7 @@ services:
     volumes:
       - ${UPLOAD_LOCATION}:/data
       - ${EXTERNAL_PATH}:/usr/src/app/external
+      - ${DIR_CONFIG}/immich/cache:/cache
       - /etc/localtime:/etc/localtime:ro
     env_file:
       - .env
@@ -58,4 +59,4 @@ services:
       - "autoheal=true"
     restart: unless-stopped
     healthcheck:
-      test: redis-cli ping || exit 1
+      test: redis-cli ping | grep -q PONG || exit 1
