@@ -16,4 +16,4 @@ services:
       - "autoheal=true"
     restart: unless-stopped
     healthcheck:
-      disable: false
+      disable: true
